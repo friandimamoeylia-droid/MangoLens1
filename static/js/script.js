@@ -33,6 +33,7 @@ const MangoLens = (() => {
 
   function bindDrop(zone, input, onFile) {
     if(!zone || !input) return;
+    zone.addEventListener('click', e => { if (e.target !== input) input.click(); });
     zone.addEventListener('keydown', e => { 
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } 
     });

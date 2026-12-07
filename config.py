@@ -1,5 +1,4 @@
-"""Konfigurasi pusat MangoLens.
-Setelah menerima best.pt dan nama kelas dari teman, cukup ubah file ini."""
+"""Konfigurasi pusat MangoLens."""
 import os
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -8,34 +7,41 @@ RESULT_DIR = os.path.join(BASE_DIR, "static", "results")
 MODEL_DIR = os.path.join(BASE_DIR, "models")
 
 # ---- Model YOLO Segmentation ----
-MODEL_PATH = os.path.join(MODEL_DIR, "best.pt")      # letakkan best.pt di folder models/
+MODEL_PATH = os.path.join(MODEL_DIR, "best.pt")
 CONFIDENCE_THRESHOLD = 0.25
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png"}
 MAX_UPLOAD_MB = 10
 
-# ID kelas (angka 0-7 sesuai urutan kelas di model / data.yaml teman).
-# SESUAIKAN setelah file model diterima. Urutan di bawah hanya asumsi sementara.
-HEALTHY_CLASS_ID = 7      # ID kelas "Daun Sehat"
-LEAF_CLASS_ID = None      # isi ID kelas "seluruh daun" bila model punya; None = pakai perkiraan warna
+HEALTHY_CLASS_ID = 5     # Healthy
+LEAF_CLASS_ID = None     # model tidak punya kelas "seluruh daun" -> pakai perkiraan warna
 
-# ---- Informasi 8 kelas (7 penyakit + 1 daun sehat) ----
-# Ganti nama, deskripsi, gejala, penyebab, dan pengendalian di sini. Jangan ubah urutan/kelas_id.
-def _placeholder(i, sehat=False):
-    nama = "Daun Sehat" if sehat else f"Kelas Penyakit {i + 1}"
+
+def _info(i, nama, slug, ilmiah="Belum diisi", kategori="Belum diisi", sehat=False):
     return {
         "kelas_id": i,
-        "slug": "daun-sehat" if sehat else f"kelas-{i + 1}",
+        "slug": slug,
         "nama": nama,
-        "nama_ilmiah": "Belum diisi",
-        "kategori": "Kondisi normal" if sehat else "Belum diisi",
-        "deskripsi": "Deskripsi singkat akan diisi setelah nama kelas diterima.",
+        "nama_ilmiah": ilmiah,
+        "kategori": "Kondisi normal" if sehat else kategori,
+        "deskripsi": "Deskripsi singkat belum diisi.",
         "gejala": ["Belum diisi."],
         "penyebab": "Belum diisi.",
         "pengendalian": ["Belum diisi."],
         "bagian_terserang": ["Belum diisi"],
     }
 
-DISEASE_INFO = [_placeholder(i) for i in range(7)] + [_placeholder(7, sehat=True)]
+
+# URUTAN WAJIB SAMA DENGAN ID KELAS DI MODEL (0-7)
+DISEASE_INFO = [
+    _info(0, "Anthracnose",      "anthracnose",      "Colletotrichum gloeosporioides", "Penyakit jamur"),
+    _info(1, "Bacterial Canker", "bacterial-canker", "Xanthomonas citri pv. mangiferaeindicae", "Penyakit bakteri"),
+    _info(2, "Cutting Weevil",   "cutting-weevil",   "Deporaus marginatus", "Hama serangga"),
+    _info(3, "Die Back",         "die-back",         "Lasiodiplodia theobromae", "Penyakit jamur"),
+    _info(4, "Gall Midge",       "gall-midge",       "Belum diisi", "Hama serangga"),
+    _info(5, "Healthy",          "daun-sehat",       "-", sehat=True),
+    _info(6, "Powdery Mildew",   "powdery-mildew",   "Oidium mangiferae", "Penyakit jamur"),
+    _info(7, "Sooty Mould",      "sooty-mould",      "Belum diisi", "Penyakit jamur"),
+]
 CLASS_NAMES = [d["nama"] for d in DISEASE_INFO]
 
 # ---- MySQL Laragon (user root, password kosong) ----
