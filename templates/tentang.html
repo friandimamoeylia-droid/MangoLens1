@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- HERO SECTION TENTANG -->
+<section class="relative pt-32 pb-20 bg-forest text-cream overflow-hidden rounded-b-[3rem]">
+    <div class="absolute inset-0 opacity-10">
+        <img src="{{ url_for('static', filename='images/hero-daun.jpg') }}" class="w-full h-full object-cover" alt="Background">
+    </div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10 text-center reveal">
+        <!-- Judul Langsung, tanpa "Di Balik Layar" -->
+        <h1 class="text-4xl md:text-6xl font-serif mb-6 leading-tight">Profil <span class="italic text-mango">Pengembang</span></h1>
+        <p class="text-lg text-cream/80 max-w-2xl mx-auto font-light leading-relaxed">
+            MangoLens dikembangkan oleh 5 mahasiswa yang berkolaborasi untuk menciptakan solusi pertanian digital. 
+            Berawal dari tugas mata kuliah, kami percaya bahwa teknologi ini dapat terus bermanfaat bagi banyak orang.
+        </p>
+    </div>
+</section>
+
+<!-- PROFIL PENGEMBANG SECTION (5 KARTU) -->
+<section class="py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-3xl font-serif text-forest">Tim di Balik MangoLens</h2>
+            <div class="w-20 h-1 bg-mango mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Grid disesuaikan untuk 5 kartu (menggunakan flex-wrap agar rapi di tengah) -->
+        <div class="flex flex-wrap justify-center gap-8">
+            
+            <!-- Kartu 1: Project Manager / UI/UX 1 -->
+            <div class="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] bg-white rounded-3xl p-8 text-center border border-forest/5 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 reveal group">
+                <div class="w-28 h-28 mx-auto rounded-full overflow-hidden mb-6 border-4 border-cream group-hover:border-mango transition-colors relative">
+                    <img src="https://ui-avatars.com/api/?name=Anda&background=132a13&color=fff&size=256" alt="Pengembang 1" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-forest mb-1">Fatma Lestari</h3>
+                <p class="text-sm text-mango font-semibold mb-4">Project Manager & UI/UX</p>
+                <p class="text-forest/60 text-sm">Mengatur jalannya proyek, merancang alur pengguna, dan mendesain antarmuka website.</p>
+            </div>
+
+            <!-- Kartu 2: AI & Data Engineer -->
+            <div class="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] bg-white rounded-3xl p-8 text-center border border-forest/5 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 reveal delay-100 group">
+                <div class="w-28 h-28 mx-auto rounded-full overflow-hidden mb-6 border-4 border-cream group-hover:border-mango transition-colors">
+                    <img src="https://ui-avatars.com/api/?name=Teman+1&background=8ba888&color=fff&size=256" alt="Pengembang 2" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-forest mb-1">Agung Sopian</h3>
+                <p class="text-sm text-sage font-semibold mb-4">AI & Data Engineer</p>
+                <p class="text-forest/60 text-sm">Mengumpulkan dataset gambar, melatih model segmentasi YOLO, dan menguji akurasi AI.</p>
+            </div>
+
+            <!-- Kartu 3: Backend Developer -->
+            <div class="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] bg-white rounded-3xl p-8 text-center border border-forest/5 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 reveal delay-200 group">
+                <div class="w-28 h-28 mx-auto rounded-full overflow-hidden mb-6 border-4 border-cream group-hover:border-mango transition-colors">
+                    <img src="https://ui-avatars.com/api/?name=Teman+2&background=eab308&color=fff&size=256" alt="Pengembang 3" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-forest mb-1">Abang Audric</h3>
+                <p class="text-sm text-sage font-semibold mb-4">Backend Developer</p>
+                <p class="text-forest/60 text-sm">Membangun sistem menggunakan Flask, mengintegrasikan model AI ke website, dan mengelola database.</p>
+            </div>
+
+            <!-- Kartu 4: UI/UX 2 -->
+            <div class="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] bg-white rounded-3xl p-8 text-center border border-forest/5 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 reveal delay-300 group">
+                <div class="w-28 h-28 mx-auto rounded-full overflow-hidden mb-6 border-4 border-cream group-hover:border-mango transition-colors">
+                    <img src="https://ui-avatars.com/api/?name=Teman+3&background=4a6b4c&color=fff&size=256" alt="Pengembang 4" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-forest mb-1">Moeylia friandima</h3>
+                <p class="text-sm text-sage font-semibold mb-4">UI/UX Designer</p>
+                <p class="text-forest/60 text-sm">Membantu menyusun aset visual, memastikan tampilan responsif, dan kenyamanan pengguna.</p>
+            </div>
+
+            <!-- Kartu 5: Dokumentasi & QA -->
+            <div class="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.5rem)] bg-white rounded-3xl p-8 text-center border border-forest/5 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 reveal delay-300 group">
+                <div class="w-28 h-28 mx-auto rounded-full overflow-hidden mb-6 border-4 border-cream group-hover:border-mango transition-colors">
+                    <img src="https://ui-avatars.com/api/?name=Teman+4&background=1a2f1d&color=fff&size=256" alt="Pengembang 5" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-bold text-forest mb-1">Izar Rahmana</h3>
+                <p class="text-sm text-sage font-semibold mb-4">Dokumentasi & QA</p>
+                <p class="text-forest/60 text-sm">Menyusun laporan proyek, menguji fungsionalitas website (testing), dan memastikan bebas *bug*.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SHORT ABOUT SECTION (Pengganti Visi Misi) -->
+<section class="py-20 bg-white border-t border-forest/5">
+    <div class="max-w-4xl mx-auto px-6 text-center reveal">
+        <i data-lucide="sprout" class="w-12 h-12 text-mango mx-auto mb-6"></i>
+        <h2 class="text-3xl font-serif text-forest mb-6">Tentang Proyek Ini</h2>
+        <p class="text-forest/70 leading-relaxed text-lg max-w-2xl mx-auto">
+            MangoLens dikembangkan sebagai bagian dari pemenuhan tugas akademik. Kami berharap implementasi Computer Vision dan Image Processing ini dapat menjadi langkah awal yang baik untuk menciptakan inovasi di bidang pertanian digital, khususnya untuk komoditas mangga di Indonesia.
+        </p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Morfologi Citra - MangoLens{% endblock %}
+
+{% block content %}
+<!-- HEADER SECTION -->
+<section class="pt-32 pb-10 bg-[#f5f2eb]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 reveal">
+        <span class="text-mango tracking-widest uppercase text-sm font-semibold mb-3 block">Pemrosesan Gambar</span>
+        <h1 class="text-4xl md:text-5xl font-serif text-forest mb-4 leading-tight">Pengolahan Morfologi Citra</h1>
+        <p class="text-forest/70 max-w-3xl text-lg">
+            Morfologi citra mengubah bentuk objek pada mask biner. Gunakan alat di bawah ini untuk merapikan hasil pemindaian dan mempertegas area gejala pada daun.
+        </p>
+    </div>
+</section>
+
+<!-- MAIN WORKSPACE -->
+<section class="pb-24 bg-[#f5f2eb]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="grid gap-8 lg:grid-cols-12 items-start">
+            
+            <!-- PANEL PENGATURAN (KIRI) -->
+            <section class="bg-white rounded-3xl p-6 md:p-8 shadow-xl shadow-forest/5 border border-forest/10 lg:col-span-4 reveal">
+                <div class="flex items-center gap-3 mb-6 border-b border-forest/10 pb-4">
+                    <div class="bg-forest/5 p-2.5 rounded-xl">
+                        <i data-lucide="sliders-horizontal" class="h-5 w-5 text-forest"></i>
+                    </div>
+                    <h2 class="font-serif text-2xl font-bold text-forest">Pengaturan</h2>
+                </div>
+
+                <!-- Area Upload (Pakai Label agar pasti bisa diklik) -->
+                <label for="mFile" id="mDrop" class="block cursor-pointer rounded-2xl border-2 border-dashed border-forest/20 bg-[#f5f2eb] p-8 text-center transition-all duration-300 hover:border-mango hover:bg-mango/5 group">
+                    <div class="w-16 h-16 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-4 group-hover:scale-110 group-hover:shadow-md transition-all pointer-events-none">
+                        <i data-lucide="image-plus" class="h-7 w-7 text-forest group-hover:text-mango transition-colors"></i>
+                    </div>
+                    <p class="text-base font-bold text-forest mb-1 pointer-events-none" id="mName">
+                        {% if mask %}Mask hasil deteksi: {{mask}}{% else %}Pilih gambar mask hitam-putih{% endif %}
+                    </p>
+                    <p class="text-sm text-forest/60 pointer-events-none">Format JPG atau PNG</p>
+                    <p class="text-xs text-forest/40 mt-2 pointer-events-none">(Area putih akan diolah)</p>
+                </label>
+                
+                <input id="mFile" type="file" accept=".jpg,.jpeg,.png" class="hidden">
+                <input type="hidden" id="maskFile" value="{{ mask }}">
+
+                <!-- Tipe Gambar -->
+                <fieldset class="mt-6 flex flex-col gap-3 text-sm text-forest/80 bg-[#f5f2eb]/50 p-4 rounded-xl border border-forest/5">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="radio" name="sumber" value="mask" checked class="w-4 h-4 accent-forest">
+                        <span class="font-medium group-hover:text-forest transition-colors">Gambar ini sudah berupa mask</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input type="radio" name="sumber" value="foto" class="w-4 h-4 accent-forest">
+                        <span class="font-medium group-hover:text-forest transition-colors">Foto biasa (buat mask otomatis)</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group mt-2 pt-3 border-t border-forest/10">
+                        <input type="checkbox" id="invert" class="w-4 h-4 accent-forest">
+                        <span class="font-bold text-forest group-hover:text-mango transition-colors">Balik warna mask (Invert)</span>
+                    </label>
+                </fieldset>
+
+                <!-- Operasi -->
+                <div class="mt-8">
+                    <h3 class="font-bold text-forest mb-3 text-sm uppercase tracking-wider">Pilih Operasi</h3>
+                    <div id="ops" class="grid grid-cols-2 gap-3">
+                        {% for k,n,s in [('erosion','Erosion','Mengikis area putih'),('dilation','Dilation','Memperluas area putih'),('opening','Opening','Menghilangkan noise'),('closing','Closing','Menutup celah')] %}
+                        <button type="button" data-op="{{k}}" class="seg rounded-xl border p-3 text-left transition-all duration-300 {% if k=='opening' %}active{% endif %}">
+                            <b class="block text-sm mb-1 pointer-events-none">{{n}}</b>
+                            <span class="text-xs opacity-70 leading-tight block pointer-events-none">{{s}}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Kernel -->
+                <div class="mt-6">
+                    <h3 class="font-bold text-forest mb-3 text-sm uppercase tracking-wider">Ukuran Kernel</h3>
+                    <div id="ks" class="flex gap-2">
+                        {% for k in [3,5,7] %}
+                        <button type="button" data-k="{{k}}" class="seg flex-1 rounded-xl border py-2.5 text-sm font-bold transition-all duration-300 {% if k==5 %}active{% endif %}">
+                            {{k}}×{{k}}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Iterasi -->
+                <div class="mt-6 bg-white border border-forest/10 p-4 rounded-xl">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-forest text-sm uppercase tracking-wider">Jumlah Iterasi</h3>
+                        <span id="itVal" class="font-serif text-2xl font-bold text-mango leading-none">1</span>
+                    </div>
+                    <input id="it" type="range" min="1" max="10" value="1" class="w-full accent-forest h-2 bg-forest/10 rounded-lg appearance-none cursor-pointer">
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="mt-8 space-y-3">
+                    <button type="button" id="mRun" disabled class="w-full flex items-center justify-center gap-2 rounded-xl bg-forest text-white px-6 py-4 font-bold transition-all enabled:hover:bg-forest/90 enabled:hover:-translate-y-0.5 disabled:opacity-40 shadow-lg shadow-forest/20">
+                        <i data-lucide="play-circle" class="h-5 w-5"></i> Proses Sekarang
+                    </button>
+                    <button type="button" id="mAll" disabled class="w-full flex items-center justify-center gap-2 rounded-xl bg-white border-2 border-forest text-forest px-6 py-3 text-sm font-bold transition-all enabled:hover:bg-forest/5 disabled:opacity-40">
+                        <i data-lucide="layout-grid" class="h-4 w-4"></i> Bandingkan 4 Operasi
+                    </button>
+                </div>
+                <div id="mMsg" class="mt-4"></div>
+            </section>
+
+            <!-- AREA HASIL (KANAN) -->
+            <section class="lg:col-span-8 reveal delay-100">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                    <!-- Sebelum -->
+                    <div class="rounded-3xl overflow-hidden bg-[#0a1c0d] shadow-xl relative aspect-square border border-forest/20">
+                        <div class="absolute top-4 left-4 z-10 bg-black/60 backdrop-blur-md text-white text-xs font-bold px-3 py-1.5 rounded-full pointer-events-none">SEBELUM</div>
+                        <div id="fBefore" class="w-full h-full flex items-center justify-center p-4 text-center text-sm text-white/50">
+                            <span class="pointer-events-none">Menunggu Mask</span>
+                        </div>
+                    </div>
+                    <!-- Sesudah -->
+                    <div class="rounded-3xl overflow-hidden bg-[#0a1c0d] shadow-xl relative aspect-square border-2 border-mango/60">
+                        <div class="absolute top-4 left-4 z-10 bg-mango text-forest text-xs font-bold px-3 py-1.5 rounded-full shadow-md pointer-events-none">SESUDAH</div>
+                        <div id="fAfter" class="w-full h-full flex items-center justify-center p-4 text-center text-sm text-white/50">
+                            <span class="pointer-events-none">Belum Diproses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden" id="capAfter"></div>
+
+                <!-- Statistik Piksel -->
+                <div class="mt-6 bg-white rounded-3xl p-6 md:p-8 border border-forest/5 shadow-lg shadow-forest/5">
+                    <h3 class="font-bold text-forest mb-6 text-sm uppercase tracking-widest text-center text-forest/50">Hasil Perhitungan Piksel</h3>
+                    <div class="grid grid-cols-3 divide-x divide-forest/10 text-center">
+                        <div class="px-2">
+                            <dd id="pB" class="text-3xl md:text-4xl font-serif font-bold text-forest/40 mb-2 tabular-nums">-</dd>
+                            <dt class="text-xs md:text-sm text-forest/60 font-semibold">Piksel Sebelum</dt>
+                        </div>
+                        <div class="px-2">
+                            <dd id="pA" class="text-3xl md:text-4xl font-serif font-bold text-forest mb-2 tabular-nums">-</dd>
+                            <dt class="text-xs md:text-sm text-forest/60 font-semibold">Piksel Sesudah</dt>
+                        </div>
+                        <div class="px-2">
+                            <dd id="pD" class="text-3xl md:text-4xl font-serif font-bold text-mango mb-2 tabular-nums">-</dd>
+                            <dt class="text-xs md:text-sm text-forest/60 font-semibold">Perubahan</dt>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="allGrid" class="mt-6 hidden grid-cols-2 gap-4 sm:grid-cols-4"></div>
+                <article class="mt-6 rounded-2xl bg-white border-l-4 border-mango p-6 md:p-8 text-base leading-relaxed text-forest/80 shadow-sm" id="explain"></article>
+            </section>
+
+        </div>
+    </div>
+</section>
+
+<!-- CSS KHUSUS UNTUK TOMBOL -->
+<style>
+    .seg {
+        background-color: #ffffff;
+        color: #132a13;
+        border-color: #e5e7eb;
+    }
+    .seg:hover {
+        background-color: #f9fafb;
+        border-color: #9ca3af;
+    }
+    /* Class .active ini yang akan ditambahkan oleh JS */
+    .seg.active {
+        background-color: #132a13 !important;
+        color: #ffffff !important;
+        border-color: #132a13 !important;
+        box-shadow: 0 10px 15px -3px rgba(19, 42, 19, 0.2);
+    }
+    .seg.active span { color: rgba(255, 255, 255, 0.8); }
+    #fBefore img, #fAfter img { width: 100%; height: 100%; object-fit: contain; }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Cek apakah MangoLens ada
+        if (typeof MangoLens !== 'undefined') {
+            MangoLens.initMorphology();
+        } else {
+            console.error("MangoLens belum dimuat!");
+        }
+    });
+</script>
+{% endblock %}

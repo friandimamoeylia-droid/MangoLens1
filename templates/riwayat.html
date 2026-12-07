@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Riwayat Deteksi - MangoLens{% endblock %}
+
+{% block content %}
+<section class="pt-32 pb-10 bg-[#f5f2eb]">
+    <div class="max-w-5xl mx-auto px-6 md:px-12 reveal">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <span class="text-mango tracking-widest uppercase text-sm font-semibold mb-3 block">Arsip Anda</span>
+                <h1 class="text-4xl md:text-5xl font-serif text-forest mb-3">Riwayat Deteksi</h1>
+                <p class="text-forest/70 text-lg">Daftar hasil analisis daun mangga yang pernah Anda periksa di browser ini.</p>
+            </div>
+            <div class="text-right bg-white p-4 rounded-2xl border border-forest/10 shadow-sm">
+                <span class="font-serif text-5xl text-forest block leading-none">{{ ringkas.total }}</span>
+                <span class="text-sm text-forest/60 font-medium">Total Pemeriksaan</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pb-24 bg-[#f5f2eb]">
+    <div class="max-w-5xl mx-auto px-6 md:px-12">
+        
+        <!-- Filter & Pencarian -->
+        <form method="get" class="flex flex-wrap gap-3 mb-10 bg-white p-4 rounded-3xl shadow-sm border border-forest/5">
+            <label class="flex min-w-[200px] flex-1 items-center gap-3 rounded-xl bg-[#f5f2eb] px-4 py-3 border border-forest/10">
+                <i data-lucide="search" class="h-4 w-4 text-forest/50"></i>
+                <input name="q" value="{{q}}" placeholder="Cari nama penyakit..." class="w-full bg-transparent outline-none text-sm text-forest placeholder-forest/40">
+            </label>
+            <select name="penyakit" class="rounded-xl bg-[#f5f2eb] px-4 py-3 text-sm outline-none border border-forest/10 text-forest">
+                <option value="">Semua Penyakit</option>
+                {% for d in diseases %}<option value="{{d.nama}}" {{ 'selected' if p==d.nama }}>{{d.nama}}</option>{% endfor %}
+            </select>
+            <input type="date" name="tanggal" value="{{t}}" class="rounded-xl bg-[#f5f2eb] px-4 py-3 text-sm outline-none border border-forest/10 text-forest">
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-forest px-6 py-3 text-sm font-bold text-white transition hover:bg-forest/90">
+                <i data-lucide="filter" class="h-4 w-4"></i> Filter
+            </button>
+            {% if q or p or t %}
+            <a href="/riwayat" class="inline-flex items-center rounded-xl px-4 py-3 text-sm font-bold text-forest/60 hover:bg-forest/5 transition">Reset</a>
+            {% endif %}
+        </form>
+
+        <!-- Peringatan Database -->
+        {% if not db_ok %}
+        <div class="mb-8 flex gap-3 rounded-2xl border border-mango/40 bg-mango/10 p-4 text-sm text-forest">
+            <i data-lucide="database" class="mt-0.5 h-5 w-5 shrink-0 text-mango"></i>
+            <span><b>Database MySQL belum terhubung.</b> Nyalakan MySQL di Laragon dan impor <code>database/schema.sql</code> agar riwayat bisa disimpan.</span>
+        </div>
+        {% endif %}
+
+        <!-- Daftar Riwayat -->
+        {% if items %}
+        <div class="space-y-4">
+            {% for r in items %}
+            <a href="/riwayat/{{r.id}}" class="group flex flex-col sm:flex-row items-center gap-6 bg-white rounded-3xl p-4 sm:p-5 border border-forest/5 shadow-sm hover:shadow-md transition-all">
+                <img src="{{r.gambar_asli}}" alt="Thumbnail" class="w-full sm:w-32 h-32 rounded-2xl object-cover bg-[#f5f2eb]">
+                
+                <div class="flex-1 text-center sm:text-left">
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-1 group-hover:text-mango transition-colors">{{r.nama_penyakit}}</h3>
+                    <p class="text-sm text-forest/60 mb-3"><i data-lucide="calendar" class="w-3 h-3 inline mr-1"></i> {{r.tanggal}} · {{r.jam}} WIB</p>
+                    
+                    <div class="flex flex-wrap justify-center sm:justify-start gap-4 text-sm">
+                        <div class="bg-[#f5f2eb] px-3 py-1.5 rounded-lg">
+                            <span class="text-forest/60">Confidence:</span> <b class="text-forest">{{ r.confidence if r.confidence is not none else '-' }}{{ '%' if r.confidence is not none }}</b>
+                        </div>
+                        <div class="bg-[#f5f2eb] px-3 py-1.5 rounded-lg">
+                            <span class="text-forest/60">Area Gejala:</span> <b class="text-forest">{{r.persentase_gejala}}%</b>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="shrink-0">
+                    <span class="inline-flex items-center gap-2 rounded-full border-2 border-forest text-forest px-6 py-2.5 text-sm font-bold group-hover:bg-forest group-hover:text-white transition-colors">
+                        Lihat Detail <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        
+        <!-- Empty State -->
+        <div class="text-center py-20 bg-white rounded-3xl border border-forest/5 border-dashed">
+            <div class="w-24 h-24 bg-[#f5f2eb] rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="archive" class="w-10 h-10 text-forest/30"></i>
+            </div>
+            <h2 class="text-2xl font-serif text-forest mb-2">{% if q or p or t %}Tidak ada hasil yang cocok{% else %}Belum ada riwayat{% endif %}</h2>
+            <p class="text-forest/60 mb-6">{% if q or p or t %}Coba ubah kata kunci atau filter Anda.{% else %}Ayo mulai periksa kesehatan daun mangga Anda sekarang.{% endif %}</p>
+            <a href="/deteksi" class="inline-flex items-center gap-2 bg-mango text-forest px-8 py-3.5 rounded-full font-bold hover:bg-yellow-500 transition-all shadow-lg shadow-mango/20 hover:-translate-y-0.5">
+                <i data-lucide="scan-search" class="w-5 h-5"></i> Mulai Analisis
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+Flask>=3.0
+opencv-python-headless>=4.9
+numpy>=1.26
+Pillow>=10.0
+PyMySQL>=1.1
+# Pasang nanti setelah file best.pt tersedia:
+# ultralytics>=8.3

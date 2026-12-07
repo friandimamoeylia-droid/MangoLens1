@@ -1,0 +1,113 @@
+/* Aksen kustom di luar Tailwind */
+html{scroll-behavior:smooth}
+.paper{background-image:radial-gradient(rgba(22,53,42,.045) 1px,transparent 1px);background-size:18px 18px}
+.graph{background-color:#0e231a;background-image:linear-gradient(rgba(185,205,178,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(185,205,178,.09) 1px,transparent 1px);background-size:24px 24px}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
+.display-opsz{font-variation-settings:"opsz" 144}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.rise-2{animation-delay:.12s}.rise-3{animation-delay:.24s}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.sway{transform-origin:50% 95%;animation:sway 9s ease-in-out infinite}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.seg[aria-pressed="true"],.seg.on{background:#16352a;color:#f7f5ee;border-color:#16352a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Animasi Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar untuk kesan modern */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f5f2eb; /* cream */
+}
+::-webkit-scrollbar-thumb {
+    background: #8ba888; /* sage */
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #1a2f1d; /* forest */
+}
+/* --- NAVBAR ANIMATIONS --- */
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #eab308; /* warna mango */
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.navbar-scrolled {
+    background-color: rgba(26, 47, 29, 0.95) !important; /* forest color dengan opacity */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- REVEAL ANIMATIONS (SCROLL) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger delays untuk card */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+
+/* --- CUSTOM CARDS (ANTI-MONOTON) --- */
+.card-bento {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.card-bento:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 20px 40px rgba(26, 47, 29, 0.08);
+}
+
+/* Bentuk sudut yang tidak seragam untuk menghindari kesan template */
+.shape-organic-1 { border-radius: 2rem 2rem 2rem 0.5rem; }
+.shape-organic-2 { border-radius: 0.5rem 2rem 2rem 2rem; }
+.shape-organic-3 { border-radius: 2rem 0.5rem 2rem 2rem; }
+.shape-organic-4 { border-radius: 2rem 2rem 0.5rem 2rem; }
+
+/* Menyembunyikan scrollbar bawaan browser tapi tetap bisa di-scroll */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+        .f-card{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .7s ease,transform .7s ease}
+        .f-card.is-in{opacity:1;transform:none}
+        @media (prefers-reduced-motion:reduce){.f-card{opacity:1;transform:none;transition:none}}
