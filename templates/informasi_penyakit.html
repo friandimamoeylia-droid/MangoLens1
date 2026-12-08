@@ -1,26 +1,68 @@
-{% extends "base.html" %}{% import "_macros.html" as m with context %}
-{% block title %}Informasi Penyakit{% endblock %}
-{% block main_class %}pt-32 pb-24 max-w-7xl mx-auto px-6 md:px-12{% endblock %}
+{% extends "base.html" %}
+{% block title %}Informasi Penyakit - MangoLens{% endblock %}
+
 {% block content %}
-<header class="flex flex-col gap-6 border-b border-sage-300 pb-8 md:flex-row md:items-end md:justify-between">
-  <div>
-    <h1 class="font-display text-4xl font-semibold text-forest-900 sm:text-5xl">Informasi Penyakit Daun Mangga</h1>
-    <p class="mt-3 text-forest-700">Katalog delapan kelas pada model: tujuh penyakit dan satu kondisi daun sehat.</p>
-  </div>
-  <label class="flex w-full shrink-0 items-center gap-3 rounded-full border border-forest/10 bg-white px-5 py-3 md:w-80">
-    <i data-lucide="search" class="h-5 w-5 text-forest-600"></i>
-    <input id="dSearch" type="search" placeholder="Cari nama penyakit…" class="w-full bg-transparent outline-none placeholder:text-forest-600/60" aria-label="Cari penyakit">
-  </label>
-</header>
+<section class="pt-32 pb-12 bg-[#f5f2eb]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 reveal">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-forest/10 pb-8">
+            <div class="max-w-2xl">
+                <span class="text-mango tracking-widest uppercase text-sm font-semibold mb-3 block">Ensiklopedia</span>
+                <h1 class="text-4xl md:text-5xl font-serif text-forest mb-4 leading-tight">Informasi Penyakit Daun Mangga</h1>
+                <p class="text-forest/70 text-lg">Katalog 8 kelas pada model: 7 jenis penyakit dan 1 kondisi daun sehat.</p>
+            </div>
+            <label class="flex w-full md:w-80 items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-sm border border-forest/10">
+                <i data-lucide="search" class="h-5 w-5 text-forest/50"></i>
+                <input id="dSearch" type="search" placeholder="Cari nama penyakit..." class="w-full bg-transparent outline-none text-sm text-forest placeholder-forest/40">
+            </label>
+        </div>
+    </div>
+</section>
 
-<p class="mt-5 flex items-center gap-2 text-sm text-[#7a4e0e]"><i data-lucide="info" class="h-4 w-4 shrink-0"></i>Nama dan keterangan masih placeholder. Ubah di <code class="rounded bg-mango-soft px-1.5">config.py</code>; foto ditaruh di <code class="rounded bg-mango-soft px-1.5">static/images/penyakit/</code>.</p>
-
-<div id="dGrid" class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-  {% for d in diseases %}
-  <div data-nama="{{ d.nama|lower }}">{{ m.plate(d) }}</div>
-  {% endfor %}
-</div>
-
-<p id="dEmpty" class="mt-12 hidden text-center text-forest-700">Tidak ada penyakit yang cocok dengan pencarian.</p>
+<section class="pb-24 bg-[#f5f2eb]">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div id="dGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {% for d in diseases %}
+            <div data-nama="{{ d.nama|lower }}" class="group bg-white rounded-3xl overflow-hidden border border-forest/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                <div class="h-48 bg-forest/5 relative overflow-hidden flex items-center justify-center">
+                    {% if d.slug == 'daun-sehat' %}
+                    <i data-lucide="leaf" class="w-16 h-16 text-sage opacity-50 group-hover:scale-110 transition-transform duration-500"></i>
+                    {% else %}
+                    <i data-lucide="bug" class="w-16 h-16 text-mango opacity-50 group-hover:scale-110 transition-transform duration-500"></i>
+                    {% endif %}
+                    <span class="absolute top-4 left-4 bg-white text-forest text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                        {{ d.kategori }}
+                    </span>
+                </div>
+                <div class="p-6 md:p-8 flex-1 flex flex-col">
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-1 group-hover:text-mango transition-colors">{{ d.nama }}</h3>
+                    <p class="text-sm italic text-forest/60 mb-4">{{ d.nama_ilmiah }}</p>
+                    <p class="text-forest/80 text-sm leading-relaxed mb-6 line-clamp-3">
+                        {{ d.deskripsi }}
+                    </p>
+                    <div class="mt-auto pt-4 border-t border-forest/10">
+                        <a href="/informasi-penyakit/{{ d.slug }}" class="inline-flex items-center gap-2 text-forest font-bold text-sm hover:text-mango transition-colors">
+                            Lihat Detail <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div id="dEmpty" class="hidden text-center py-20 bg-white rounded-3xl border border-forest/5 border-dashed mt-6">
+            <div class="w-20 h-20 bg-[#f5f2eb] rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8 text-forest/30"></i>
+            </div>
+            <h2 class="text-xl font-serif text-forest mb-2">Tidak ada hasil yang cocok</h2>
+            <p class="text-forest/60">Coba gunakan kata kunci pencarian yang lain.</p>
+        </div>
+    </div>
+</section>
 {% endblock %}
-{% block scripts %}<script>MangoLens.initDiseases();</script>{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        MangoLens.initDiseases();
+    });
+</script>
+{% endblock %}
