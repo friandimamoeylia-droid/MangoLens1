@@ -23,13 +23,36 @@
         <div id="dGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {% for d in diseases %}
             <div data-nama="{{ d.nama|lower }}" class="group bg-white rounded-3xl overflow-hidden border border-forest/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-                <div class="h-48 bg-forest/5 relative overflow-hidden flex items-center justify-center">
-                    {% if d.slug == 'daun-sehat' %}
-                    <i data-lucide="leaf" class="w-16 h-16 text-sage opacity-50 group-hover:scale-110 transition-transform duration-500"></i>
-                    {% else %}
-                    <i data-lucide="bug" class="w-16 h-16 text-mango opacity-50 group-hover:scale-110 transition-transform duration-500"></i>
-                    {% endif %}
-                    <span class="absolute top-4 left-4 bg-white text-forest text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                               <div class="h-48 bg-forest/5 relative overflow-hidden flex items-center justify-center">
+                    
+                    <!-- KAMUS GAMBAR (Sesuai nama file pakai spasi) -->
+                    {% set gambar_penyakit = {
+                        'anthracnose': 'anthracnose.jpg',
+                        'bacterial-canker': 'bacterial canker.jpg',
+                        'cutting-weevil': 'cutting weevil.jpg',
+                        'die-back': 'die back.jpg',
+                        'gall-midge': 'gall midge.jpg',
+                        'powdery-mildew': 'Powdery mildew.jpg',
+                        'sooty-mould': 'sooty mould.jpg',
+                        'daun-sehat': 'sehat.jpg'
+                    } %}
+                    
+                    <!-- GAMBAR ASLI -->
+                    <img src="{{ url_for('static', filename='images/penyakit/' + gambar_penyakit[d.slug]) }}" 
+                         alt="{{ d.nama }}" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    
+                    <!-- IKON CADANGAN (Jika gambar belum ada) -->
+                    <div class="hidden absolute inset-0 flex items-center justify-center bg-forest/5">
+                        {% if d.slug == 'daun-sehat' %}
+                        <i data-lucide="leaf" class="w-16 h-16 text-sage opacity-50"></i>
+                        {% else %}
+                        <i data-lucide="bug" class="w-16 h-16 text-mango opacity-50"></i>
+                        {% endif %}
+                    </div>
+
+                    <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-forest text-xs font-bold px-3 py-1 rounded-full shadow-sm z-10">
                         {{ d.kategori }}
                     </span>
                 </div>
